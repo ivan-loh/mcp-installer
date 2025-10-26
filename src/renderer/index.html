@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'">
+  <title>MCP Installer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>MCP Server Installer</h1>
+      <p class="subtitle">Manage MCP servers for Claude Desktop</p>
+    </header>
+
+    <div class="main-content">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <nav>
+          <button class="nav-btn active" data-tab="servers">
+            <span class="icon">🔌</span>
+            MCP Servers
+          </button>
+          <button class="nav-btn" data-tab="config">
+            <span class="icon">⚙️</span>
+            Configuration
+          </button>
+          <button class="nav-btn" data-tab="about">
+            <span class="icon">ℹ️</span>
+            About
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Main Content Area -->
+      <main class="content">
+        <!-- MCP Servers Tab -->
+        <section id="servers-tab" class="tab-content active">
+          <div class="section-header">
+            <h2>Available MCP Servers</h2>
+            <button id="refresh-btn" class="btn btn-secondary">
+              <span>🔄</span> Refresh
+            </button>
+          </div>
+
+          <div class="server-list" id="server-list">
+            <!-- Server cards will be dynamically added here -->
+          </div>
+
+          <div class="add-server-section">
+            <h3>Add Custom MCP Server</h3>
+            <div class="form-group">
+              <label for="server-name">Server Name:</label>
+              <input type="text" id="server-name" placeholder="e.g., my-custom-server">
+            </div>
+            <div class="form-group">
+              <label for="server-command">Command:</label>
+              <input type="text" id="server-command" placeholder="e.g., node">
+            </div>
+            <div class="form-group">
+              <label for="server-args">Arguments (comma-separated):</label>
+              <input type="text" id="server-args" placeholder="e.g., /path/to/server.js, --port, 3000">
+            </div>
+            <div class="form-group">
+              <label for="server-env">Environment Variables (JSON format):</label>
+              <textarea id="server-env" rows="3" placeholder='{"KEY": "value"}'></textarea>
+            </div>
+            <button id="add-server-btn" class="btn btn-primary">Add Server</button>
+          </div>
+        </section>
+
+        <!-- Configuration Tab -->
+        <section id="config-tab" class="tab-content">
+          <div class="section-header">
+            <h2>Configuration</h2>
+          </div>
+
+          <div class="config-info">
+            <p><strong>Config File Location:</strong></p>
+            <p id="config-path" class="config-path">Loading...</p>
+          </div>
+
+          <div class="config-editor">
+            <h3>Current Configuration</h3>
+            <textarea id="config-json" rows="20"></textarea>
+            <div class="button-group">
+              <button id="save-config-btn" class="btn btn-primary">Save Configuration</button>
+              <button id="load-config-btn" class="btn btn-secondary">Reload</button>
+            </div>
+          </div>
+
+          <div class="danger-zone">
+            <h3>Claude Desktop</h3>
+            <p>After making changes, you may need to restart Claude Desktop for them to take effect.</p>
+            <button id="restart-claude-btn" class="btn btn-warning">Restart Claude Desktop</button>
+          </div>
+        </section>
+
+        <!-- About Tab -->
+        <section id="about-tab" class="tab-content">
+          <div class="section-header">
+            <h2>About MCP Installer</h2>
+          </div>
+
+          <div class="about-content">
+            <p>
+              MCP Installer is a desktop application for managing Model Context Protocol (MCP) servers
+              and configuring Claude Desktop.
+            </p>
+
+            <h3>Features</h3>
+            <ul>
+              <li>Install and manage MCP servers</li>
+              <li>Configure Claude Desktop MCP settings</li>
+              <li>Visual interface for server management</li>
+              <li>Support for custom server configurations</li>
+            </ul>
+
+            <h3>Popular MCP Servers</h3>
+            <ul>
+              <li><strong>@modelcontextprotocol/server-filesystem</strong> - File system access</li>
+              <li><strong>@modelcontextprotocol/server-github</strong> - GitHub integration</li>
+              <li><strong>@modelcontextprotocol/server-git</strong> - Git operations</li>
+              <li><strong>@modelcontextprotocol/server-postgres</strong> - PostgreSQL database access</li>
+              <li><strong>@modelcontextprotocol/server-sqlite</strong> - SQLite database access</li>
+            </ul>
+
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="#" onclick="return false;">MCP Documentation</a></li>
+              <li><a href="#" onclick="return false;">Claude Desktop Documentation</a></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="status-bar">
+      <div id="status-message">Ready</div>
+    </footer>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-overlay" class="loading-overlay">
+    <div class="spinner"></div>
+    <p id="loading-message">Loading...</p>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
